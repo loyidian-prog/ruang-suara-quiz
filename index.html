@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fd">
+  <meta name="description" content="Kuiz interaktif tentang keadilan sosial, suara majoriti dan hak minoriti.">
+  <title>Suara Anda, Pilihan Anda! | Kuiz Keadilan Sosial</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span data-text="brand">Ruang Suara</span></div>
+      <div class="topbar-actions">
+        <div class="language" role="group" aria-label="Bahasa / 语言">
+          <button type="button" data-language="ms" aria-label="Bahasa Melayu" aria-pressed="true">BM</button>
+          <button type="button" data-language="zh" aria-label="中文" aria-pressed="false">中文</button>
+        </div>
+        <button class="qr-button" type="button" id="open-qr"><span class="qr-icon" aria-hidden="true">▦</span><span data-text="qr">Kod QR</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="kicker"><span aria-hidden="true"></span><span data-text="kicker">Kuiz Keadilan Sosial</span></p>
+      <h1 data-text="title">Suara Anda, Pilihan Anda!</h1>
+      <p class="subtitle" data-text="subtitle">Antara suara majoriti dan keadilan minoriti.</p>
+    </section>
+
+    <div class="workspace">
+      <aside class="feature" aria-labelledby="feature-title">
+        <div class="feature-art"><img src="suara.webp" alt="" width="800" height="800"></div>
+        <div class="feature-copy">
+          <h2 id="feature-title" data-text="featureTitle">Tidak Sehaluan,<br>Tetap Bersatu.</h2>
+          <p data-text="featureBody">Apabila masa dan bajet terhad, bagaimana anda memastikan semua suara didengari?</p>
+        </div>
+        <div class="feature-footer"><span data-text="featureMeta">8 soalan · 3–5 minit</span></div>
+      </aside>
+
+      <section class="quiz-panel" id="quiz-panel" aria-label="Kuiz / 测验">
+        <div id="question-view">
+          <div class="progress-row">
+            <span id="section-title" class="section-label"></span>
+            <span id="step-text"></span>
+          </div>
+          <progress id="progress" max="8" value="1" aria-labelledby="step-text"></progress>
+
+          <form id="answer-form">
+            <h2 id="question-title" tabindex="-1"></h2>
+            <p id="question-description" class="question-description"></p>
+            <details id="scenario" class="scenario">
+              <summary data-text="scenarioLabel">Baca situasi</summary>
+              <p data-text="scenarioBody">Sebuah kelab mahasiswa pelbagai kaum merancang program kebudayaan untuk memupuk perpaduan. Oleh sebab masa dan bajet terhad, majoriti memilih persembahan budaya yang lebih dikenali. Namun, minoriti meminta agar budaya kaum lain turut diberikan ruang. Sebagai presiden kelab, anda perlu membuat keputusan yang adil tanpa mengabaikan kekangan masa dan bajet.</p>
+            </details>
+            <fieldset id="options" aria-labelledby="question-title"></fieldset>
+            <div id="reflection-field" hidden>
+              <label for="reflection" data-text="reflectionLabel">Alasan anda (pilihan)</label>
+              <textarea id="reflection" rows="4" maxlength="500" aria-describedby="question-description"></textarea>
+            </div>
+            <div id="feedback" class="feedback" role="status" hidden></div>
+            <div class="question-actions">
+              <button class="secondary" id="back" type="button" data-text="previous">Kembali</button>
+              <button class="primary" id="advance" type="submit"></button>
+            </div>
+          </form>
+        </div>
+
+        <div id="result-view" hidden>
+          <div class="result-top">
+            <div id="score" class="score" aria-hidden="true"></div>
+            <div>
+              <p class="section-label" data-text="resultKicker">Ringkasan kuiz</p>
+              <h2 id="result-title" tabindex="-1" data-text="resultTitle">Kuiz selesai!</h2>
+              <p id="result-summary"></p>
+            </div>
+          </div>
+          <p class="result-note" data-text="resultNote">Bahagian refleksi terbuka kepada pelbagai pandangan. Markah hanya dikira untuk bahagian pengetahuan.</p>
+          <button class="primary restart" type="button" id="restart" data-text="restart">Cuba lagi</button>
+          <div class="review">
+            <h3 data-text="reviewTitle">Semak jawapan</h3>
+            <div id="review-items"></div>
+          </div>
+        </div>
+        <noscript>Aktifkan JavaScript untuk menjawab kuiz. 请启用 JavaScript 以作答。</noscript>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <a href="https://qr1.me-qr.com/r0y2lkpl" target="_blank" rel="noopener noreferrer" data-text="reading">Bacaan asal</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCul7-JoxmB2JecPOASYHlHLE3jzGUtyvW5kb8m3-wKmsR3A/viewform" target="_blank" rel="noopener noreferrer" data-text="originalForm">Borang asal</a>
+      <a href="kod-sumber.zip" download data-text="source">Muat turun kod sumber</a>
+    </footer>
+  </main>
+
+  <dialog id="qr-dialog" aria-labelledby="qr-title">
+    <div class="dialog-heading">
+      <h2 id="qr-title" data-text="qrTitle">Imbas untuk buka kuiz</h2>
+      <form method="dialog"><button type="submit" class="close" aria-label="Tutup / 关闭">×</button></form>
+    </div>
+    <img id="qr-image" src="quiz-qr.png" width="248" height="248" alt="Kod QR kuiz / 测验二维码">
+    <a class="primary" href="quiz-qr.png" download data-text="downloadQr">Muat turun PNG</a>
+    <a class="secondary" href="quiz-qr.zip" download data-text="downloadZip">Muat turun ZIP</a>
+    <button type="button" class="secondary" id="copy-link" data-text="copyLink">Salin pautan</button>
+    <p class="copy-status" role="status" id="copy-status"></p>
+  </dialog>
+</body>
+</html>
