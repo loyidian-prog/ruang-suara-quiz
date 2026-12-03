@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pratonton Kuiz | MPU1032</title>
+  <link rel="stylesheet" href="gaya.css">
+  <style>
+    .preview-nav { display:flex; justify-content:space-between; align-items:center; gap:.65rem; flex-wrap:wrap; margin:1rem 0 }
+    .preview-nav h1 { font:750 1.65rem var(--serif) }
+    .preview-links { display:flex; flex-wrap:wrap; gap:.45rem }
+    .frame { display:block; margin:0 auto 1rem; width:100%; min-height:780px; border:1px solid var(--rule); background:var(--cream) }
+    .frame.phone { width:min(100%,390px); min-height:844px }
+    .preview-label { margin:0 0 .65rem; color:var(--ink-soft) }
+  </style>
+  <script src="pratonton.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="preview-nav">
+      <h1>Pratonton Kuiz</h1>
+      <nav class="preview-links" aria-label="Paparan">
+        <a class="button secondary compact" href="?paparan=telefon">Telefon</a>
+        <a class="button secondary compact" href="?paparan=desktop">Komputer</a>
+      </nav>
+    </header>
+    <p class="preview-label">Jawapan dalam pratonton tidak dihantar ke undian bersama.</p>
+    <iframe class="frame" id="preview-frame" title="Pratonton kuiz interaktif" src="./?pratonton=1"></iframe>
+  </div>
+</body>
+</html>
